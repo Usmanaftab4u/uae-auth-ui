@@ -1,0 +1,250 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800&family=Noto+Kufi+Arabic:wght@300;400;500;700&display=swap");
+
+:root {
+  --bg: #fcfcfc;
+  --surface: #ffffff;
+  --text: #232528;
+  --muted: #6b7280;
+  --border: rgba(35, 37, 40, 0.12);
+
+  --gold-600: #92722a;
+  --gold-700: #7c5e24;
+  --gold-50: #f9f7ed;
+
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(
+      1200px 600px at 15% 10%,
+      var(--gold-50),
+      transparent 50%
+    ),
+    radial-gradient(
+      1200px 600px at 85% 30%,
+      rgba(146, 114, 42, 0.1),
+      transparent 55%
+    ),
+    var(--bg);
+  color: var(--text);
+  font-family: Roboto, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+html[lang="ar"] body {
+  font-family: "Noto Kufi Arabic", system-ui, -apple-system, Segoe UI, Arial,
+    sans-serif;
+}
+
+a {
+  color: var(--gold-700);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.crest {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold-600), #d1b26f);
+  box-shadow: 0 10px 25px rgba(146, 114, 42, 0.22);
+}
+.brandTitle {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.brandSub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav {
+  display: flex;
+  gap: 10px;
+}
+.nav a {
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: var(--text);
+}
+.nav a.active {
+  background: var(--gold-50);
+  border: 1px solid rgba(146, 114, 42, 0.25);
+}
+
+.langBtn {
+  border: 1px solid rgba(146, 114, 42, 0.3);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.langBtn:hover {
+  background: var(--gold-50);
+}
+
+.main {
+  width: min(520px, calc(100% - 32px));
+  margin: 40px auto;
+  flex: 1;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px;
+}
+
+.title {
+  margin: 0 0 6px 0;
+  font-size: 28px;
+  font-weight: 800;
+}
+.subtitle {
+  margin: 0 0 18px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+label {
+  font-size: 13px;
+  color: rgba(35, 37, 40, 0.85);
+}
+
+input {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 12px;
+  background: var(--surface);
+  outline: none;
+}
+input:focus {
+  border-color: rgba(146, 114, 42, 0.55);
+  box-shadow: 0 0 0 4px rgba(146, 114, 42, 0.12);
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 520px) {
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+
+.err {
+  color: #b42318;
+  font-size: 12px;
+}
+
+.alert {
+  border-radius: 14px;
+  padding: 12px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.alert.success {
+  background: rgba(17, 150, 85, 0.08);
+  border-color: rgba(17, 150, 85, 0.25);
+}
+.alert.error {
+  background: rgba(180, 35, 24, 0.08);
+  border-color: rgba(180, 35, 24, 0.25);
+}
+
+.primaryBtn {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-weight: 700;
+  background: var(--gold-600);
+  color: #fff;
+  margin-top: 4px;
+}
+.primaryBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.secondaryBtn {
+  border: 1px solid rgba(146, 114, 42, 0.35);
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor: pointer;
+  background: var(--surface);
+}
+
+.note {
+  margin: 14px 2px 0 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.footer {
+  padding: 18px 28px;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.65);
+}
