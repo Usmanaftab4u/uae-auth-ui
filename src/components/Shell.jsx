@@ -1,78 +1,74 @@
-import React, { useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import {
+  NavLink,
+  Outlet,
+  useLocation,
+  useNavigate,
+  useParams,
+} from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { logout } from "../utils/authStore";
 
-export default function Shell({ children, lang }) {
-  const location = useLocation();
+const allowedLangs = ["en", "ar"];
+
+export default function Shell() {
+  const { lang } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { t, i18n } = useTranslation();
 
-  const isArabic = lang === "ar";
+  const activeLang = allowedLangs.includes(lang) ? lang : "en";
+  const isArabic = activeLang === "ar";
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    if (!allowedLangs.includes(lang)) {
+      navigate(`/en/login`, { replace: true });
+      return;
+    }
+    i18n.changeLanguage(activeLang);
+
+    document.documentElement.lang = activeLang;
     document.documentElement.dir = isArabic ? "rtl" : "ltr";
-  }, [lang, isArabic]);
+  }, [activeLang, isArabic, i18n, lang, navigate]);
 
-  const currentPath = location.pathname; // e.g. /en/signup
-  const rest = currentPath.startsWith("/en/")
-    ? currentPath.slice(3)
-    : currentPath.startsWith("/ar/")
-    ? currentPath.slice(3)
-    : "/signup";
+  const switchLang = () => {
+    const next = isArabic ? "en" : "ar";
+    const newPath = location.pathname.replace(/^\/(en|ar)\b/, `/${next}`);
+    navigate(newPath);
+  };
 
-  const toggleLang = () => {
-    const nextLang = isArabic ? "en" : "ar";
-    navigate(`/${nextLang}${rest}`);
+  const doLogout = () => {
+    logout();
+    navigate(`/${activeLang}/login`);
   };
 
   return (
-    <div className="app">
+    <div className={`app ${isArabic ? "rtl" : "ltr"}`}>
       <header className="topbar">
-        <div className="brand">
-          <div className="crest" aria-hidden="true" />
-          <div className="brandText">
-            <div className="brandTitle">
-              {isArabic ? "بوابة خدمات الإمارات" : "UAE Service Portal"}
-            </div>
-            <div className="brandSub">
-              {isArabic ? "تجربة واجهة فقط" : "Frontend UI Only"}
-            </div>
-          </div>
-        </div>
+        <div className="brand">{t("siteName")}</div>
+
+        <nav className="nav">
+          <NavLink to={`/${activeLang}/signup`}>{t("nav.signup")}</NavLink>
+          <NavLink to={`/${activeLang}/login`}>{t("nav.login")}</NavLink>
+          <NavLink to={`/${activeLang}/dashboard`}>
+            {t("nav.dashboard")}
+          </NavLink>
+        </nav>
 
         <div className="actions">
-          <nav className="nav">
-            <Link
-              className={currentPath.endsWith("/signup") ? "active" : ""}
-              to={`/${lang}/signup`}
-            >
-              {isArabic ? "إنشاء حساب" : "Create account"}
-            </Link>
-            <Link
-              className={currentPath.endsWith("/login") ? "active" : ""}
-              to={`/${lang}/login`}
-            >
-              {isArabic ? "تسجيل الدخول" : "Sign in"}
-            </Link>
-          </nav>
-
-          <button className="langBtn" onClick={toggleLang} type="button">
-            {isArabic ? "English" : "العربية"}
+          <button className="btn ghost" onClick={switchLang}>
+            {isArabic ? t("common.langEnglish") : t("common.langArabic")}
+          </button>
+          <button className="btn" onClick={doLogout}>
+            {t("nav.logout")}
           </button>
         </div>
       </header>
 
-      <main className="main">
-        <div className="card">{children}</div>
-        <p className="note">
-          {isArabic
-            ? "واجهة فقط. يتم حفظ الحسابات في التخزين المحلي داخل المتصفح."
-            : "Frontend demo only. Accounts are stored in browser local storage."}
-        </p>
+      <main className="container">
+        <p className="note">{t("common.frontendNote")}</p>
+        <Outlet />
       </main>
-
-      <footer className="footer">
-        <span>{isArabic ? "© نموذج واجهة" : "© UI Demo"}</span>
-      </footer>
     </div>
   );
 }

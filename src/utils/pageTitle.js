@@ -1,9 +1,3 @@
-export const SITE_NAME = {
-  en: "UAE Service Portal",
-  ar: "بوابة خدمات الإمارات",
-};
-
-export function setPageTitle({ lang, page }) {
-  const siteName = SITE_NAME[lang];
+export function setPageTitle({ page, siteName }) {
   document.title = `${page} | ${siteName}`;
 }
